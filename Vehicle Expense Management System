@@ -1,0 +1,152 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Vehicle
+{
+protected:
+    long int bp, fc;
+    int vnum, dt, ft, l;
+    char brand[100];
+    float m;
+
+public:
+    void getdetails()
+    {
+        cout << "Enter Vehicle Number: ";
+        cin >> vnum;
+
+        cout << "Enter Brand: ";
+        cin >> brand;
+
+        cout << "Fuel Type\n";
+        cout << "1. Petrol\n2. Diesel\n3. Electric\n";
+        cout << "Enter fuel type: ";
+        cin >> ft;
+
+        cout << "Enter total litre/unit of fuel: ";
+        cin >> l;
+
+        cout << "Enter base price: ";
+        cin >> bp;
+
+        cout << "Enter distance travelled (km): ";
+        cin >> dt;
+    }
+
+    void calculate()
+    {
+        if (ft == 1)
+        {
+            fc = 100 * l;
+            m = (float)dt / l;
+        }
+        else if (ft == 2)
+        {
+            fc = 90 * l;
+            m = (float)dt / l;
+        }
+        else
+        {
+            fc = 8 * l;
+            m = (float)dt / l;
+        }
+    }
+
+    void display()
+    {
+        cout << "\n------ VEHICLE DETAILS ------\n";
+        cout << "Vehicle Number      : " << vnum << endl;
+        cout << "Brand               : " << brand << endl;
+
+        if (ft == 1)
+            cout << "Fuel Type           : Petrol\n";
+        else if (ft == 2)
+            cout << "Fuel Type           : Diesel\n";
+        else
+            cout << "Fuel Type           : Electric\n";
+
+        cout << "Fuel/Units          : " << l << endl;
+        cout << "Base Price          : " << bp << endl;
+        cout << "Distance Travelled  : " << dt << " km" << endl;
+        cout << "Fuel Cost           : " << fc << endl;
+        cout << "Mileage             : " << m << " km/unit" << endl;
+    }
+};
+
+class Car : public Vehicle
+{
+private:
+    int sp, y, ct;
+    float rt, mc, final, ins, tax;
+
+public:
+    void getdata()
+    {
+        cout << "\nEnter Seating Capacity: ";
+        cin >> sp;
+
+        cout << "Car Type\n";
+        cout << "1. SUV\n2. Sedan\n3. Hatchback\n";
+        cout << "Enter car type: ";
+        cin >> ct;
+
+        cout << "Enter insurance age (years): ";
+        cin >> y;
+    }
+
+    void addexp()
+    {
+        // Road Tax
+        if (ct == 1)
+            rt = bp * 0.12;
+        else if (ct == 2)
+            rt = bp * 0.10;
+        else
+            rt = bp * 0.08;
+
+        // Insurance
+        ins = bp * 0.05;
+
+        if (y > 3)
+            ins -= bp * 0.01;
+
+        // Maintenance
+        if (dt > 2000)
+            mc = l * 2;
+        else
+            mc = l;
+
+        // Luxury Tax
+        if (bp > 1000000)
+            tax = bp * 0.05;
+        else
+            tax = 0;
+
+        final = fc + rt + ins + mc + tax;
+    }
+
+    void annualcost()
+    {
+        cout << "\n------ ANNUAL VEHICLE EXPENSE ------\n";
+        cout << "Road Tax          : " << rt << endl;
+        cout << "Insurance         : " << ins << endl;
+        cout << "Maintenance Cost  : " << mc << endl;
+        cout << "Luxury Tax        : " << tax << endl;
+        cout << "Total Expense     : " << final << endl;
+    }
+};
+
+int main()
+{
+    Car c;
+
+    c.getdetails();
+    c.getdata();
+    c.calculate();
+    c.addexp();
+    c.display();
+    c.annualcost();
+
+    return 0;
+}
