@@ -1,0 +1,117 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class LibStock
+{
+public:
+    int copies;
+    int ignored;
+    int maxCopies;
+    char id[100];
+
+    // Default constructor
+    LibStock()
+    {
+        copies = 0;
+        ignored = 0;
+        maxCopies = 5000;
+        strcpy(id, "");
+    }
+
+    void getData(int c, char bid[])
+    {
+        copies = c;
+        strcpy(id, bid);
+    }
+
+    // Operator overloading (+)
+    LibStock operator+(LibStock lb)
+    {
+        LibStock temp;
+
+        int total = copies + lb.copies;
+
+        if (total > maxCopies)
+        {
+            temp.copies = maxCopies;
+            ignored = total - maxCopies;
+
+            cout << "Copies Ignored: " << ignored << endl;
+        }
+        else
+        {
+            temp.copies = total;
+        }
+
+        return temp;
+    }
+
+    // Operator overloading (-)
+    LibStock operator-(int req)
+    {
+        LibStock temp;
+
+        if (req > copies)
+        {
+            temp.copies = 0;
+            int shortfall = req - copies;
+
+            cout << "Copies Not Fulfilled: " << shortfall << endl;
+        }
+        else
+        {
+            temp.copies = copies - req;
+            cout << "Remaining Copies: " << temp.copies << endl;
+        }
+
+        return temp;
+    }
+
+    void display()
+    {
+        cout << "Book ID : " << id << endl;
+        cout << "Copies  : " << copies << endl;
+        cout << "--------------------------" << endl;
+    }
+};
+
+int main()
+{
+    char bid1[100], bid2[100];
+    int c1, c2, req;
+
+    LibStock l1, l2, l3, l4;
+
+    cout << "Enter Book 1 ID: ";
+    cin >> bid1;
+
+    cout << "Enter Book 2 ID: ";
+    cin >> bid2;
+
+    cout << "Enter Book 1 copies: ";
+    cin >> c1;
+
+    cout << "Enter Book 2 copies: ";
+    cin >> c2;
+
+    l1.getData(c1, bid1);
+    l2.getData(c2, bid2);
+
+    cout << "\nBook Details\n";
+    l1.display();
+    l2.display();
+
+    cout << "\nCombining Stock...\n";
+    l3 = l1 + l2;
+    l3.display();
+
+    cout << "\nBorrow Books\n";
+    cout << "Enter requested copies: ";
+    cin >> req;
+
+    l4 = l3 - req;
+    l4.display();
+
+    return 0;
+}
