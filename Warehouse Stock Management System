@@ -1,0 +1,97 @@
+                                                                                                                                                                                                        #include <iostream>
+#include <string>
+using namespace std;
+
+class Warehouse
+{
+private:
+    double qty;
+
+public:
+    Warehouse()
+    {
+        qty = 10;
+    }
+
+    // Update stock by count
+    void updStock(int added)
+    {
+        if (added > 0)
+        {
+            qty += added;
+            cout << "Stock added successfully by count.\n";
+        }
+        else
+        {
+            cout << "Invalid input.\n";
+        }
+    }
+
+    // Update stock by percentage
+    void updStock(double per)
+    {
+        if (per > 0)
+        {
+            qty = qty + (qty * per / 100);
+            cout << "Stock updated successfully by percentage.\n";
+        }
+        else
+        {
+            cout << "Invalid percentage.\n";
+        }
+    }
+
+    // Update stock by count and batch code
+    void updStock(int added, string code)
+    {
+        if (added > 0)
+        {
+            qty += added;
+            cout << "Stock added successfully.\n";
+            cout << "Batch Code: " << code << endl;
+        }
+        else
+        {
+            cout << "Invalid input.\n";
+        }
+    }
+
+    void display()
+    {
+        cout << "Updated Stock: " << qty << endl;
+        cout << "-----------------------------" << endl;
+    }
+};
+
+int main()
+{
+    int aqty;
+    double p;
+    string bc;
+
+    Warehouse w;
+
+    cout << "1. Update stock by count\n";
+    cout << "2. Update stock by percentage\n";
+    cout << "3. Update stock by count and batch code\n\n";
+
+    cout << "Enter added quantity: ";
+    cin >> aqty;
+
+    cout << "Enter percentage: ";
+    cin >> p;
+
+    cout << "Enter Batch Code: ";
+    cin >> bc;
+
+    w.updStock(aqty);
+    w.display();
+
+    w.updStock(p);
+    w.display();
+
+    w.updStock(aqty, bc);
+    w.display();
+
+    return 0;
+}                                                                                                                                                                  
