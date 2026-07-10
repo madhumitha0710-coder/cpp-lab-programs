@@ -1,0 +1,78 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Wallet
+{
+    char name[100];
+    int balance;
+
+public:
+    Wallet()
+    {
+        strcpy(name, "Unknown");
+        balance = 0;
+    }
+
+    void set(char n[], int b)
+    {
+        strcpy(name, n);
+        balance = b;
+    }
+
+    void show()
+    {
+        cout << "Name    : " << name << endl;
+        cout << "Balance : " << balance << endl;
+    }
+
+    friend void transfer(Wallet &from, Wallet &to, int amount);
+};
+
+void transfer(Wallet &from, Wallet &to, int amount)
+{
+    if (amount > 0 && from.balance >= amount)
+    {
+        from.balance -= amount;
+        to.balance += amount;
+
+        cout << "\nTransfer Successful!\n";
+    }
+    else
+    {
+        cout << "\nTransfer Failed! Insufficient balance or invalid amount.\n";
+    }
+}
+
+int main()
+{
+    Wallet from, to;
+    char sender[100], receiver[100];
+    int senderBalance, receiverBalance, amount;
+
+    cout << "Enter sender name: ";
+    cin >> sender;
+    cout << "Enter sender balance: ";
+    cin >> senderBalance;
+
+    cout << "Enter receiver name: ";
+    cin >> receiver;
+    cout << "Enter receiver balance: ";
+    cin >> receiverBalance;
+
+    cout << "Enter transfer amount: ";
+    cin >> amount;
+
+    from.set(sender, senderBalance);
+    to.set(receiver, receiverBalance);
+
+    transfer(from, to, amount);
+
+    cout << "\nSender Wallet:\n";
+    from.show();
+
+    cout << "\nReceiver Wallet:\n";
+    to.show();
+
+    return 0;
+}
