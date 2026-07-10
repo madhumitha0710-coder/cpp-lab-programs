@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+
+class Shape
+{
+public:
+    virtual void calArea()
+    {
+        cout << "Area of the Shape" << endl;
+    }
+
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape
+{
+public:
+    int r;
+    float area;
+
+    void calArea() override
+    {
+        cout << "Enter radius: ";
+        cin >> r;
+
+        area = 3.14 * r * r;
+
+        cout << "Area of Circle = " << area << endl;
+        cout << "------------------------" << endl;
+    }
+};
+
+class Rectangle : public Shape
+{
+public:
+    int l, b, area;
+
+    void calArea() override
+    {
+        cout << "Enter length and breadth: ";
+        cin >> l >> b;
+
+        area = l * b;
+
+        cout << "Area of Rectangle = " << area << endl;
+        cout << "------------------------" << endl;
+    }
+};
+
+class Triangle : public Shape
+{
+public:
+    int b, h;
+    float area;
+
+    void calArea() override
+    {
+        cout << "Enter base and height: ";
+        cin >> b >> h;
+
+        area = 0.5 * b * h;
+
+        cout << "Area of Triangle = " << area << endl;
+        cout << "------------------------" << endl;
+    }
+};
+
+int main()
+{
+    Shape *s;
+
+    Circle c;
+    Rectangle r;
+    Triangle t;
+
+    s = &c;
+    s->calArea();
+
+    s = &r;
+    s->calArea();
+
+    s = &t;
+    s->calArea();
+
+    return 0;
+}
