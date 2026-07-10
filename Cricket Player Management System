@@ -1,0 +1,232 @@
+#include <iostream>
+using namespace std;
+
+class Player
+{
+protected:
+    string name, tname;
+    int mp, fee;
+
+public:
+    void plaDetails()
+    {
+        cout << "Enter player name: ";
+        cin >> name;
+        cout << "Enter team name: ";
+        cin >> tname;
+        cout << "Enter no. of matches played: ";
+        cin >> mp;
+        cout << "Enter match fee: ";
+        cin >> fee;
+    }
+};
+
+class Batsman : public Player
+{
+protected:
+    int runs, bf, fours, sixes, bonus;
+    float sr1, bper, performance;
+    double total;
+
+public:
+    void batDetails()
+    {
+        cout << "Enter runs scored: ";
+        cin >> runs;
+        cout << "Enter balls faced: ";
+        cin >> bf;
+        cout << "Enter no. of fours: ";
+        cin >> fours;
+        cout << "Enter no. of sixes: ";
+        cin >> sixes;
+    }
+
+    void calculate()
+    {
+        bonus = 0;
+        sr1 = (float)runs / bf * 100;
+        bper = (float)(fours + sixes) / bf * 100;
+
+        if (sr1 > 150) bonus += 5000;
+        if (runs >= 100) bonus += 10000;
+        if (bper > 60) bonus += 3000;
+    }
+
+    void totalEarning()
+    {
+        total = (fee * mp) + bonus;
+    }
+
+    float getPerformance()
+    {
+        performance = runs + sr1;
+        return performance;
+    }
+
+    void display()
+    {
+        cout << "\n------ BATSMAN DETAILS ------\n";
+        cout << "Player Name : " << name << endl;
+        cout << "Team Name   : " << tname << endl;
+        cout << "Matches     : " << mp << endl;
+        cout << "Match Fee   : " << fee << endl;
+        cout << "Strike Rate : " << sr1 << endl;
+        cout << "Boundary %  : " << bper << endl;
+        cout << "Bonus       : " << bonus << endl;
+        cout << "Total Earn  : " << total << endl;
+    }
+};
+
+class Bowler : public Player
+{
+protected:
+    int overs, balls, wickets, runsConceded, bonus;
+    float sr2, performance;
+    double total;
+
+public:
+    void bowDetails()
+    {
+        cout << "Enter runs conceded: ";
+        cin >> runsConceded;
+        cout << "Enter overs bowled: ";
+        cin >> overs;
+        cout << "Enter wickets taken: ";
+        cin >> wickets;
+    }
+
+    void calculate()
+    {
+        bonus = 0;
+        balls = overs * 6;
+
+        if (wickets > 0)
+            sr2 = (float)balls / wickets;
+        else
+            sr2 = 0;
+
+        if (wickets >= 5) bonus += 12000;
+        if (overs < 6) bonus += 5000;
+        if (overs >= 2) bonus += 3000;
+    }
+
+    void totalEarning()
+    {
+        total = (fee * mp) + bonus;
+    }
+
+    float getPerformance()
+    {
+        performance = wickets + sr2;
+        return performance;
+    }
+
+    void display()
+    {
+        cout << "\n------ BOWLER DETAILS ------\n";
+        cout << "Player Name : " << name << endl;
+        cout << "Team Name   : " << tname << endl;
+        cout << "Matches     : " << mp << endl;
+        cout << "Match Fee   : " << fee << endl;
+        cout << "Overs       : " << overs << endl;
+        cout << "Wickets     : " << wickets << endl;
+        cout << "Strike Rate : " << sr2 << endl;
+        cout << "Bonus       : " << bonus << endl;
+        cout << "Total Earn  : " << total << endl;
+    }
+};
+
+class AllRounder : public Player
+{
+protected:
+    int runs, wickets, catches, bonus;
+    float rating;
+    double total;
+
+public:
+    void arDetails()
+    {
+        cout << "Enter runs scored: ";
+        cin >> runs;
+        cout << "Enter wickets taken: ";
+        cin >> wickets;
+        cout << "Enter catches: ";
+        cin >> catches;
+    }
+
+    void calculate()
+    {
+        bonus = 0;
+        rating = (runs * 0.4) + (wickets * 30) + (catches * 10);
+
+        if (rating > 100) bonus += 15000;
+        if (runs >= 50 && wickets >= 3) bonus += 8000;
+    }
+
+    void totalEarning()
+    {
+        total = (fee * mp) + bonus;
+    }
+
+    float getPerformance()
+    {
+        return rating;
+    }
+
+    void display()
+    {
+        cout << "\n------ ALLROUNDER DETAILS ------\n";
+        cout << "Player Name : " << name << endl;
+        cout << "Team Name   : " << tname << endl;
+        cout << "Matches     : " << mp << endl;
+        cout << "Match Fee   : " << fee << endl;
+        cout << "Runs        : " << runs << endl;
+        cout << "Wickets     : " << wickets << endl;
+        cout << "Rating      : " << rating << endl;
+        cout << "Bonus       : " << bonus << endl;
+        cout << "Total Earn  : " << total << endl;
+    }
+};
+
+int main()
+{
+    Batsman b;
+    Bowler bw;
+    AllRounder a;
+
+    cout << "===== BATSMAN =====\n";
+    b.plaDetails();
+    b.batDetails();
+    b.calculate();
+    b.totalEarning();
+    b.display();
+
+    cout << "\n===== BOWLER =====\n";
+    bw.plaDetails();
+    bw.bowDetails();
+    bw.calculate();
+    bw.totalEarning();
+    bw.display();
+
+    cout << "\n===== ALLROUNDER =====\n";
+    a.plaDetails();
+    a.arDetails();
+    a.calculate();
+    a.totalEarning();
+    a.display();
+
+    float bp = b.getPerformance();
+    float bwp = bw.getPerformance();
+    float ap = a.getPerformance();
+
+    cout << "\n===== BEST PLAYER OF THE MATCH =====\n";
+
+    if (bp > bwp && bp > ap)
+        b.display();
+    else if (bwp > bp && bwp > ap)
+        bw.display();
+    else
+        a.display();
+
+    return 0;
+}
