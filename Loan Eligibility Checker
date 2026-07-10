@@ -1,0 +1,88 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class PersonalInfo
+{
+protected:
+    int age;
+    char name[100];
+    long int income;
+
+public:
+    void getData()
+    {
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Age: ";
+        cin >> age;
+
+        cout << "Enter Annual Income: ";
+        cin >> income;
+    }
+
+    void display()
+    {
+        cout << "\n------ PERSONAL DETAILS ------\n";
+        cout << "Name   : " << name << endl;
+        cout << "Age    : " << age << endl;
+        cout << "Income : " << income << endl;
+    }
+};
+
+class CreditHistory
+{
+protected:
+    int creditScore;
+    long int existingLoan;
+
+public:
+    void loanDetails()
+    {
+        cout << "Enter Credit Score: ";
+        cin >> creditScore;
+
+        cout << "Enter Existing Loan Amount: ";
+        cin >> existingLoan;
+    }
+
+    void displayLoan()
+    {
+        cout << "Credit Score         : " << creditScore << endl;
+        cout << "Existing Loan Amount : " << existingLoan << endl;
+    }
+};
+
+class LoanApproval : public PersonalInfo, public CreditHistory
+{
+public:
+    void eligibility()
+    {
+        cout << "\n------ LOAN ELIGIBILITY ------\n";
+
+        if (creditScore >= 700 && income >= 30000 && existingLoan <= 500000)
+        {
+            cout << "You are ELIGIBLE for the loan." << endl;
+        }
+        else
+        {
+            cout << "You are NOT ELIGIBLE for the loan." << endl;
+        }
+    }
+};
+
+int main()
+{
+    LoanApproval l;
+
+    l.getData();
+    l.loanDetails();
+
+    cout << endl;
+    l.display();
+    l.displayLoan();
+    l.eligibility();
+
+    return 0;
+}
