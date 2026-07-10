@@ -1,0 +1,159 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class DeliveryOrder
+{
+    int orderId;
+    string customerName, restaurant, itemName;
+    float price, total;
+
+public:
+    // Default constructor
+    DeliveryOrder()
+    {
+        orderId = 1;
+        customerName = "XXX";
+        restaurant = "YYY";
+        itemName = "ABC";
+        price = 0;
+        total = 0;
+    }
+
+    // Basic Order
+    DeliveryOrder(string name, string res, string item, float p)
+    {
+        orderId = 1;
+        customerName = name;
+        restaurant = res;
+        itemName = item;
+        price = p;
+        total = price;
+    }
+
+    // Cart Order
+    DeliveryOrder(string name, string res, string item, float p, int qty)
+    {
+        orderId = 1;
+        customerName = name;
+        restaurant = res;
+        itemName = item;
+        price = p;
+        total = price * qty;
+    }
+
+    // Premium Order
+    DeliveryOrder(string name, string res, string item, float p, int qty, float discount)
+    {
+        orderId = 1;
+        customerName = name;
+        restaurant = res;
+        itemName = item;
+        price = p;
+        total = (price * qty) - discount;
+    }
+
+    void display()
+    {
+        cout << "\n----- Order Details -----\n";
+        cout << "Order ID      : " << orderId << endl;
+        cout << "Customer Name : " << customerName << endl;
+        cout << "Restaurant    : " << restaurant << endl;
+        cout << "Item Name     : " << itemName << endl;
+        cout << "Price         : " << price << endl;
+        cout << "Total Bill    : " << total << endl;
+    }
+};
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n1. Basic Order";
+        cout << "\n2. Cart Order";
+        cout << "\n3. Premium Order";
+        cout << "\n4. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+        {
+            string name, res, item;
+            float price;
+
+            cout << "Enter customer name: ";
+            cin >> name;
+            cout << "Enter restaurant: ";
+            cin >> res;
+            cout << "Enter item: ";
+            cin >> item;
+            cout << "Enter price: ";
+            cin >> price;
+
+            DeliveryOrder d1(name, res, item, price);
+            d1.display();
+            break;
+        }
+
+        case 2:
+        {
+            string name, res, item;
+            float price;
+            int qty;
+
+            cout << "Enter customer name: ";
+            cin >> name;
+            cout << "Enter restaurant: ";
+            cin >> res;
+            cout << "Enter item: ";
+            cin >> item;
+            cout << "Enter price: ";
+            cin >> price;
+            cout << "Enter quantity: ";
+            cin >> qty;
+
+            DeliveryOrder d2(name, res, item, price, qty);
+            d2.display();
+            break;
+        }
+
+        case 3:
+        {
+            string name, res, item;
+            float price;
+            int qty;
+
+            cout << "Enter customer name: ";
+            cin >> name;
+            cout << "Enter restaurant: ";
+            cin >> res;
+            cout << "Enter item: ";
+            cin >> item;
+            cout << "Enter price: ";
+            cin >> price;
+            cout << "Enter quantity: ";
+            cin >> qty;
+
+            float discount = (price * qty) * 0.10; // 10% discount
+
+            DeliveryOrder d3(name, res, item, price, qty, discount);
+            d3.display();
+            break;
+        }
+
+        case 4:
+            cout << "Thank You!\n";
+            break;
+
+        default:
+            cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
