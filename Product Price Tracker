@@ -1,0 +1,81 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Product
+{
+public:
+    string name;
+    double price;
+
+    void getData()
+    {
+        cout << "Enter product name: ";
+        cin >> name;
+
+        cout << "Enter price: ";
+        cin >> price;
+    }
+
+    double getPrice()
+    {
+        return price;
+    }
+
+    void display()
+    {
+        cout << "\n------ Product Details ------\n";
+        cout << "Product Name : " << name << endl;
+        cout << "Price        : " << price << endl;
+    }
+
+    void showHighest()
+    {
+        cout << "\nHighest Priced Product\n";
+        cout << "Product Name : " << name << endl;
+        cout << "Price        : " << price << endl;
+    }
+};
+
+int main()
+{
+    int n, i, k = 0;
+
+    cout << "Enter number of products: ";
+    cin >> n;
+
+    Product **p = new Product *[n];
+
+    for (i = 0; i < n; i++)
+    {
+        p[i] = new Product;
+        p[i]->getData();
+    }
+
+    cout << "\nAll Products\n";
+    for (i = 0; i < n; i++)
+    {
+        p[i]->display();
+    }
+
+    double maxPrice = p[0]->getPrice();
+
+    for (i = 1; i < n; i++)
+    {
+        if (p[i]->getPrice() > maxPrice)
+        {
+            maxPrice = p[i]->getPrice();
+            k = i;
+        }
+    }
+
+    p[k]->showHighest();
+
+    for (i = 0; i < n; i++)
+    {
+        delete p[i];
+    }
+    delete[] p;
+
+    return 0;
+}
