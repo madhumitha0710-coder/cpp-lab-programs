@@ -1,0 +1,154 @@
+#include<iostream>
+using namespace std;
+class product
+{
+private:
+	int pdtid,sqty,ch,reqqty,aqty,total,cp;
+	char pdtname[100];
+	double c,newp,curp;
+public:
+	 void setpdt(int &id,char *name,double &cost,int &qty)
+		 {
+				cout<<"enter pdt id:";
+				cin>>id;
+				cout<<"enter pdt name:";
+				cin>>name;
+				cout<<"enter cost of the pdt:";
+				cin>>cost;
+				cout<<"enter pdt qty:";
+				cin>>qty;
+				if(qty<0 && cost<0)
+				{
+				  cout<<"invalid input"<<endl;
+				}
+		 }
+	 int updprice(double &cp,double np)
+		{
+			if(np>0)
+				{
+					cp=np;
+					cout<<"price updated successfully";
+					cout<<"\n--------------------"<<endl;
+					return cp;
+				 }
+			 else
+				 {
+					cout<<"Error.Price cannot be negative";
+				 }
+			 return 0;
+		}
+	int puritem(int &cs,double price,int rqty)
+		{
+					int total;
+					float bill;
+					if(cs>=rqty)
+						 {
+							total=cs-rqty;
+							bill=rqty*price;
+							cout<<"the bill amount="<<bill<<endl;
+							cout<<"the remaining stock="<<total;
+							cout<<"\n-------------------"<<endl;
+							return total;
+						  }
+					else
+						{
+							total=cs-rqty;
+							cout<<"out of stock.transaction cancelled";
+							cout<<total<<" qty is not available:"<<endl;
+							cout<<"available stock:"<<cs<<endl;
+							cout<<"\n-------------------"<<endl;
+							return total;
+						}
+
+		}
+
+	int resitem(int &total,int addqty,int qty)
+	   {
+		   int newstock;
+		   if(total>0)
+		   {
+				newstock=addqty+total;
+				cout<<"the total stock ="<<newstock;
+				cout<<"\n--------------------------"<<endl;
+				return newstock;
+		   }
+		   else
+		   {
+			 newstock=qty+addqty;
+			 cout<<"total stock="<<newstock;
+			 cout<<"\n-------------------"<<endl;
+			 return newstock;
+		   }
+		}
+	void dispdtstatus(int id,char *name,double cp,int reqqty,int sqty,int &tot)
+		{
+				cout<<"---------PDT STATUS---------"<<endl;
+				cout<<"Pdt ID is "<<id<<endl;
+				cout<<"Pdt name is "<<name<<endl;
+				cout<<"Pdt Cost is "<<cp<<endl;
+				if(sqty<reqqty)
+					{
+						cout<<"Pdt qty is "<<tot<<endl;
+						cout<<"\n-------------------"<<endl;
+					}
+				else
+					{
+						cout<<"pdt qty is"<<sqty<<endl;
+						cout<<"\n---------------------"<<endl;
+					}
+		}
+
+};
+int main()
+{
+ product p;
+ int pdtid,sqty,ch,reqqty,aqty,tot=0,cp=0,ns;
+ char pdtname[100];
+ double c,newp,curp;
+ 
+
+ p.setpdt(pdtid,pdtname,c,sqty);
+
+ do
+  {
+	cout<<"\n1.purchase item\n 2.Restock item\n 3.Update price\n 4.View pdt status\n 5.Exit\n";
+	cout<<"enter your choice:";
+	cin>>ch;
+	switch(ch)
+	{
+	  case 1:
+		  {
+			 cout<<"enter requested qty:";
+			 cin>>reqqty;
+			 tot=p.puritem(sqty,c,reqqty);
+			 break;
+		  }
+	 case 2:
+		 {
+
+		   cout<<"enter added qty:";
+		   cin>>aqty;
+		   ns=p.resitem(tot,aqty,sqty);
+		   break;
+		 }
+	 case 3:
+	   {
+		 cout<<"enter current price:";
+		 cin>>curp;
+		 cout<<"enter new price:";
+		 cin>>newp;
+		 cp=p.updprice(curp,newp);
+		 break;
+	   }
+	 case 4:
+	  {
+	   c=cp;
+	   p.dispdtstatus(pdtid,pdtname,c,sqty,reqqty,ns);
+	   break;
+	  }
+	 }
+	}while(ch!=5);
+
+ return 0;
+
+}
