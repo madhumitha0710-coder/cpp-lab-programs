@@ -1,0 +1,121 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class FuelTank
+{
+private:
+    double lit, waste, sh;
+    char tid[100];
+    int max;
+
+public:
+    // Default Constructor
+    FuelTank()
+    {
+        lit = 0;
+        waste = 0;
+        sh = 0;
+        max = 1000;
+        strcpy(tid, "");
+    }
+
+    void getData(double l, char id[])
+    {
+        lit = l;
+        strcpy(tid, id);
+    }
+
+    // Operator Overloading (+)
+    FuelTank operator+(FuelTank fl)
+    {
+        FuelTank temp;
+
+        temp.lit = lit + fl.lit;
+
+        if (temp.lit > max)
+        {
+            temp.waste = temp.lit - max;
+            temp.lit = max;
+
+            cout << "Tank Overflows!! "
+                 << temp.waste << " litres lost." << endl;
+        }
+
+        return temp;
+    }
+
+    // Operator Overloading (-)
+    FuelTank operator-(FuelTank fl)
+    {
+        FuelTank temp;
+
+        if (lit >= fl.lit)
+        {
+            temp.lit = lit - fl.lit;
+        }
+        else
+        {
+            temp.lit = 0;
+            sh = fl.lit - lit;
+
+            cout << "Tank " << tid
+                 << " is now empty!! Shortfall of "
+                 << sh << " litres occurred." << endl;
+        }
+
+        return temp;
+    }
+
+    void display()
+    {
+        cout << "Tank ID : " << tid << endl;
+        cout << "Fuel    : " << lit << " litres" << endl;
+        cout << "---------------------------" << endl;
+    }
+
+    void displayResult()
+    {
+        cout << "Fuel Available : " << lit << " litres" << endl;
+        cout << "---------------------------" << endl;
+    }
+};
+
+int main()
+{
+    double l1, l2;
+    char id1[100], id2[100];
+
+    FuelTank f1, f2, f3, f4;
+
+    cout << "Enter Tank A ID: ";
+    cin >> id1;
+
+    cout << "Enter Tank B ID: ";
+    cin >> id2;
+
+    cout << "Enter Tank A litres: ";
+    cin >> l1;
+
+    cout << "Enter Tank B litres: ";
+    cin >> l2;
+
+    f1.getData(l1, id1);
+    f2.getData(l2, id2);
+
+    cout << "\nTank A Details" << endl;
+    f1.display();
+
+    cout << "Tank B Details" << endl;
+    f2.display();
+
+    cout << "\nAfter Fuel Merging" << endl;
+    f3 = f1 + f2;
+    f3.displayResult();
+
+    cout << "\nAfter Fuel Extraction" << endl;
+    f4 = f2 - f1;
+    f4.displayResult();
+
+    return 0;
+}
